@@ -170,7 +170,7 @@ The scraper's and the website's tests need PostgreSQL 17 or later. Without it th
 
 Each test run creates its own databases, named `tracker_test_…`, and drops them at the end. The website's tests read the same `ingest/.env`.
 
-GitHub Actions also runs the scraper's tests on every push, on a temporary machine with its own empty Postgres 18: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It only tests; it doesn't deploy.
+GitHub Actions also runs both sides' tests on every push, and the website's type check, lint and build. Each side gets its own temporary machine with an empty Postgres 18. A third job checks the server's shell scripts with ShellCheck: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It only tests; it doesn't deploy.
 
 To use the server's data on the PC, once:
 

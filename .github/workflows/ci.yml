@@ -35,3 +35,54 @@ jobs:
       - name: Run the tests
         run: python -m pytest -q
         working-directory: ingest
+
+  web:
+    runs-on: ubuntu-latest
+    services: # the same as in ingest: each job gets its own machine, so its own Postgres
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: tracker
+          POSTGRES_PASSWORD: tracker
+          POSTGRES_DB: discounts
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tracker -d discounts"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TRACKER_TEST_DATABASE_URL: postgresql://tracker:tracker@localhost:5432/discounts
+    defaults:
+      run:
+        working-directory: web # for every "run" below
+    steps:
+      - name: Copy the repo onto the machine
+        uses: actions/checkout@v5
+      - name: Set up Node 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm # keeps downloaded packages for the next run
+          cache-dependency-path: web/package-lock.json
+      - name: Install the website's packages
+        run: npm ci
+      - name: Run the tests
+        run: npm test
+      - name: Create Next.js's route types # the type check needs them
+        run: npx next typegen
+      - name: Check the types
+        run: npx tsc --noEmit
+      - name: Check the code style
+        run: npm run lint
+      - name: Build the website
+        run: npm run build
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy the repo onto the machine
+        uses: actions/checkout@v5
+      - name: Check the server's shell scripts
+        run: shellcheck scripts/*.sh # already installed on GitHub's machines

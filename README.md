@@ -48,7 +48,7 @@ flowchart LR
 | Accounts | The scraper and the website run as separate system accounts. The website's account can only read the public database. |
 | Backups | Daily. The last 7 are kept. |
 | Deploy | A script on the server pulls the code, runs the tests, builds, updates the tables and restarts the website. It stops if a step fails. |
-| CI | GitHub Actions runs the scraper's tests on every push. |
+| CI | GitHub Actions runs the scraper's and the website's tests on every push, and builds the website. |
 
 The setup of the shared server is in [carl-castillo-portfolio](https://github.com/senorezi/carl-castillo-portfolio/tree/main/server).
 
