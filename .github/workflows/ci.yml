@@ -78,3 +78,11 @@ jobs:
         run: npm run lint
       - name: Build the website
         run: npm run build
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy the repo onto the machine
+        uses: actions/checkout@v5
+      - name: Check the server's shell scripts
+        run: shellcheck scripts/*.sh # already installed on GitHub's machines
