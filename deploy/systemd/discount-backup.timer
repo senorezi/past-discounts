@@ -1,0 +1,10 @@
+# 3:30 AM Eastern, before the 6:00 daily run.
+[Unit]
+Description=Past Discounts: nightly database backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target

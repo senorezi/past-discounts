@@ -1,0 +1,18 @@
+# Rebuilds the public database from the private database: `sudo systemctl start discount-publish`.
+# Runs as `tracker`, the only user that can read the private database and publish.toml.
+# The daily run does it too: discount-ingest.service.
+[Unit]
+Description=Past Discounts: rebuild the public database
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=tracker
+Group=tracker
+EnvironmentFile=/etc/discount-tracker/tracker.env
+ExecStart=/srv/discount-tracker/ingest/.venv/bin/tracker publish
+
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true

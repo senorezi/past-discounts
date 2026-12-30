@@ -1,0 +1,815 @@
+/* The whole window, under the byline. Text sets its own reading width. */
+.page {
+  padding: 40px 24px 64px;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* The store search, above what it changes */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Company combobox */
+.picker {
+  position: relative;
+  flex: 1 1 520px;
+  max-width: 760px;
+}
+
+.pickerField {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: text;
+}
+
+.pickerField:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+  background: var(--hover);
+  border-radius: 999px;
+}
+
+.pickerInput {
+  flex: 1 1 180px;
+  min-width: 140px;
+  height: 30px;
+  padding: 0 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.pickerInput::placeholder {
+  color: var(--text-secondary);
+}
+
+.listbox {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option[data-active] {
+  background: var(--hover);
+}
+
+.optionMeta {
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.optionEmpty {
+  padding: 8px 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* Chart card */
+.card {
+  padding: 20px 20px 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.cardTitle {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cardNote {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.stale {
+  opacity: 0.5;
+  transition: opacity 120ms;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.empty,
+.error {
+  margin: 0;
+  padding: 48px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.error {
+  color: var(--critical);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 6px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--gridline);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.table tbody th {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.emails {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scope {
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.table tr[data-selected] th,
+.table tr[data-selected] td {
+  background: var(--hover);
+}
+
+/* About and Privacy: readable line length */
+.prose {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.prose h2 {
+  margin: 28px 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.prose ul {
+  padding-left: 20px;
+}
+
+.prose li + li {
+  margin-top: 6px;
+}
+
+.prose a {
+  color: var(--accent);
+}
+
+/* Tabs: Discounts / Stores. Real links, the current one marked with an Ink underline. */
+.tabs {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs a {
+  margin-bottom: -1px;
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs a:hover {
+  color: var(--text-primary);
+}
+
+.tabs a[aria-current="page"] {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+.tabs a:focus-visible,
+.storeLink:focus-visible,
+.ladderRow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* A store's name that leads to its page: looks like the text around it until hovered. */
+.storeLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.storeLink:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* A store's logo, or its first letter: a small square tile. Every file has a background of its own,
+   so it reads the same in dark mode; the hairline keeps a white or black one off the page. */
+.logo {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.withLogo {
+  display: inline-flex;
+  vertical-align: middle; /* or the text's baseline makes a table row taller */
+  align-items: center;
+  gap: 8px;
+}
+
+/* Store page */
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+/* Wide windows: the levels and the best weeks share a row */
+@media (min-width: 1440px) {
+  .stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stack > :not(.half) {
+    grid-column: 1 / -1;
+  }
+}
+
+.anchor {
+  scroll-margin-top: 16px;
+}
+
+.cardBody {
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.subheading {
+  margin: 20px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The ledger row of figures under the summary */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 24px;
+  margin: 16px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gridline);
+}
+
+.figures dt {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.figures dd {
+  margin: 0;
+}
+
+.figures .figureValue {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures .figureNote {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* "How often did it reach each level": one row per level, static */
+.ladder {
+  display: grid;
+  gap: 2px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladderRow {
+  display: grid;
+  grid-template-columns: 7.5em 1fr 6.5em 4.5em;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.ladderTrack {
+  height: 8px;
+  overflow: hidden;
+  background: var(--hover);
+  border-radius: 999px;
+}
+
+.ladderBar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ladderCount {
+  color: var(--text-secondary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ladderTag {
+  display: flex;
+}
+
+@media (max-width: 520px) {
+  .ladderRow {
+    grid-template-columns: 6.5em 1fr auto;
+    gap: 8px;
+  }
+
+  .ladderTag {
+    grid-column: 2 / -1;
+    justify-content: flex-end;
+  }
+
+  .ladderTag:empty {
+    display: none;
+  }
+}
+
+/* The store's three headline figures: 24px, an exception to the Small Type Rule */
+.figuresLarge {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.figuresLarge .figureValue {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+@media (max-width: 520px) {
+  .figuresLarge {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* "up to" before a number, quieter than the number */
+.valueUpTo {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* One-line rows: best weeks (open in place) and the biggest dollar amounts */
+.rows {
+  display: grid;
+  margin: 8px 0 4px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--gridline);
+}
+
+.bestWeek,
+.dollarRow {
+  border-bottom: 1px solid var(--gridline);
+}
+
+.rowButton,
+.dollarRow {
+  display: grid;
+  grid-template-columns: 6.5em minmax(48px, 120px) 11em minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  text-align: left;
+}
+
+.rowButton {
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rowButton:hover {
+  background: var(--hover);
+}
+
+.rowButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.rowValue {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rowTrack {
+  height: 6px;
+  overflow: hidden;
+  background: var(--hover);
+  border-radius: 999px;
+}
+
+.rowBar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.rowDate {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rowText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  color: var(--text-secondary);
+  transition: transform 120ms ease-out;
+}
+
+.rowButton[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
+}
+
+.rowPanel {
+  padding: 0 8px 12px;
+}
+
+/* A dollar row has no bar or chevron: amount, week, then the sentence */
+.dollarRow {
+  grid-template-columns: 6.5em 11em minmax(0, 1fr);
+}
+
+.dollarSentence {
+  max-width: 75ch;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.dollarSentence mark {
+  background: var(--hover);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+@media (max-width: 640px) {
+  .rowButton {
+    grid-template-columns: 5.5em minmax(0, 1fr) 12px;
+    row-gap: 4px;
+  }
+
+  .rowTrack {
+    display: none;
+  }
+
+  .rowDate {
+    grid-column: 2;
+  }
+
+  .rowText {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    white-space: normal;
+  }
+
+  .dollarRow {
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    row-gap: 4px;
+  }
+
+  .dollarSentence {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+/* "How these are counted": the method, closed until asked for */
+.method {
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.method summary {
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.method summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.method ul {
+  display: grid;
+  gap: 6px;
+  max-width: 75ch;
+  margin: 10px 0 4px;
+  padding-left: 18px;
+  line-height: 1.5;
+}
+
+/* /stores: every store in a sortable table, full height (the page scrolls, not the table) */
+.indexWrap {
+  overflow-x: auto;
+}
+
+.indexTable .textCell {
+  text-align: left;
+}
+
+.indexTable tbody th {
+  color: var(--text-primary);
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sortButton:hover,
+th[aria-sort] .sortButton {
+  color: var(--text-primary);
+}
+
+.sortButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.sortMark {
+  flex-shrink: 0;
+}
+
+/* Discounts: "Biggest offers this week", above the store search */
+.standouts {
+  margin-bottom: 16px;
+  padding: 16px 20px 18px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.standoutsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-bottom: 12px;
+}
+
+.standoutList {
+  display: grid;
+  /* 6 across at most, so the 6 tiles fill a wide window */
+  grid-template-columns: repeat(auto-fill, minmax(max(140px, (100% - 5 * 24px) / 6), 1fr));
+  gap: 20px 24px;
+  min-height: 78px; /* the tiles' height, reserved while they load */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.standout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  /* The biggest first. Nothing moves, so it stays under reduced motion. */
+  animation: appear 400ms ease-out calc(var(--place) * 50ms) backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.standoutStore {
+  display: inline-flex;
+  align-self: flex-start; /* only the name opens the store's page, not the rest of its row */
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.standoutValue {
+  display: block;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The offer and its bar: a button that shows the store below. The fill reaches 8px past
+   the text on each side, and the negative margin keeps the number lined up with the name. */
+.standoutToggle {
+  display: block;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  padding: 4px 8px 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.standoutToggle[aria-pressed="true"] {
+  background: var(--hover);
+}
+
+/* Hover only where there's a pointer: on a phone a tapped button would keep the fill and look chosen */
+@media (hover: hover) {
+  .standoutToggle:hover {
+    background: var(--hover);
+  }
+}
+
+/* The store shown: a hairline as well as the fill, so it still reads as on when hovered */
+.standoutToggle[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.standoutToggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The offer on a 0–100% track */
+.standoutTrack {
+  display: block;
+  position: relative;
+  height: 6px;
+  margin: 4px 0 2px;
+  background: var(--hover);
+  border-radius: 999px;
+}
+
+.standoutBar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--text-secondary);
+  border-radius: 999px;
+}
+
+.inlineLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A link inside a sentence: ink and underlined, so it reads as a link without small blue text */
+.inlineLink {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* A button that reads as a link inside text */
+.textButton {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The week details panel takes focus when opened; show the ring for keyboard users only */
+.anchor:focus:not(:focus-visible) {
+  outline: none;
+}

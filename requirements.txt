@@ -1,0 +1,2 @@
+# Installs the scraper (ingest/) and its packages; run from the project folder.
+-e ./ingest[dev]

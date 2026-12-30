@@ -1,0 +1,41 @@
+# Secrets: Gmail OAuth client and login
+credentials.json
+client_secret*.json
+token.json
+.env*
+!.env.example
+
+# Database files (private email data), from before Postgres
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.db.bak*
+
+# Private publishing config
+publish.toml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+
+# Python build and test files
+*.egg-info/
+.pytest_cache/
+
+# The owner's plans and working notes
+docs/updates/
+docs/STATUS.md
+docs/cicd-learning-status.md
+
+# The Impeccable design skill (npx impeccable install): another project's code
+.claude/skills/impeccable/
+.claude/agents/impeccable-*.md
+
+# Impeccable's own files on this PC
+.impeccable/*
+!.impeccable/design.json

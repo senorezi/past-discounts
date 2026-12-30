@@ -1,0 +1,24 @@
+# Caddy for Past Discounts, https://pastdiscounts.carlcastillo.dev. Installed to
+# /etc/caddy/sites/ by scripts/server-setup.sh. The global settings, the snippets and the
+# *.carlcastillo.dev certificate belong to the server's shared base: server/ in the
+# carl-castillo-portfolio repository.
+
+pastdiscounts.carlcastillo.dev {
+	tls /etc/caddy/certs/portfolio-origin.pem /etc/caddy/certs/portfolio-origin-key.pem
+	encode zstd gzip
+	import security_headers
+
+	reverse_proxy 127.0.0.1:3000
+
+	# /var/log/caddy/access.log
+	import access_log access
+}
+
+# The first address. Old links and the Gmail sign-in app's home and privacy links use it,
+# so the domain stays registered. Path and query string carry over. Temporary (302) until
+# the new address has settled, then permanent.
+pastdiscounts.com, www.pastdiscounts.com {
+	tls /etc/caddy/certs/origin.pem /etc/caddy/certs/origin-key.pem
+	import security_headers
+	redir https://pastdiscounts.carlcastillo.dev{uri} temporary
+}

@@ -1,0 +1,35 @@
+# The website: `next start` on 127.0.0.1:3000, behind Caddy.
+# Runs as `web`, which can read the public database and the built site, and nothing private.
+[Unit]
+Description=Past Discounts website (Next.js)
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=web
+Group=web
+WorkingDirectory=/srv/discount-tracker/web
+EnvironmentFile=/etc/discount-tracker/web.env
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=always
+RestartSec=5
+# When it's asked to stop, Next.js shuts down cleanly and exits with 143, which systemd
+# would log as a failure on every deploy.
+SuccessExitStatus=143
+MemoryMax=1G
+
+# Sandboxing: the whole file system is read-only.
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

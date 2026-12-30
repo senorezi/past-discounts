@@ -1,0 +1,23 @@
+# Private settings for what the public website may show. Copy to publish.toml
+# (next to the private database, or the path in TRACKER_PUBLISH_CONFIG) and
+# never commit it: it lists your name.
+
+# Names and other text to remove from subjects and excerpts. Every way stores
+# address you: first name, nickname, full name, last name. Longer forms are
+# removed first, with a greeting or title in front ("Hi Jane, ", "Dear Ms. Doe,").
+# Email addresses, card numbers and runs of 6+ digits are removed anyway.
+redact = ["Jane Q Doe", "Jane Doe", "Jane", "Doe"]
+
+# Senders (company domains) never published, e.g. your bank or employer.
+# Their emails are still stored privately.
+block = []
+
+# Senders (company domains) never stored: new emails from them are skipped,
+# and `tracker forget` deletes the ones already stored. Never published either.
+ignore = []
+
+# Senders published even when their emails aren't in Gmail's Promotions tab.
+allow = []
+
+# Companies need at least this many published emails to be shown.
+min_emails = 3

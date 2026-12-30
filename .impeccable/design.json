@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T22:43:16Z",
+  "title": "Design System: Past Discounts",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "neutral",
+        "displayName": "Ledger Paper",
+        "canonical": "oklch(98.2% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(21.3% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Pencil Gray",
+        "canonical": "oklch(51.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "gridline": {
+        "role": "neutral",
+        "displayName": "Rule Line",
+        "canonical": "oklch(92.8% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "axis": {
+        "role": "neutral",
+        "displayName": "Axis Gray",
+        "canonical": "oklch(81.4% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ledger-blue": {
+        "role": "primary",
+        "displayName": "Ledger Blue",
+        "canonical": "oklch(59.2% 0.171 255)",
+        "tonalRamp": [
+          "#000829",
+          "#00244f",
+          "#004083",
+          "#1360b3",
+          "#2c82e5",
+          "#61a7ff",
+          "#a5ccfe",
+          "#e4f0ff"
+        ]
+      },
+      "alert-red": {
+        "role": "status",
+        "displayName": "Alert Red",
+        "canonical": "oklch(59.6% 0.197 25)",
+        "tonalRamp": [
+          "#220000",
+          "#4d0005",
+          "#7e0a14",
+          "#ae2629",
+          "#df4141",
+          "#fd746d",
+          "#ffb3ab",
+          "#ffe9e6"
+        ]
+      },
+      "page-dark": {
+        "role": "neutral",
+        "displayName": "Ledger Paper (dark)",
+        "canonical": "oklch(15.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Card White (dark)",
+        "canonical": "oklch(21.3% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "oklch(95.2% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-muted-dark": {
+        "role": "neutral",
+        "displayName": "Pencil Gray (dark)",
+        "canonical": "oklch(69.3% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "gridline-dark": {
+        "role": "neutral",
+        "displayName": "Rule Line (dark)",
+        "canonical": "oklch(30.9% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "axis-dark": {
+        "role": "neutral",
+        "displayName": "Axis Gray (dark)",
+        "canonical": "oklch(39.8% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ledger-blue-dark": {
+        "role": "primary",
+        "displayName": "Ledger Blue (dark)",
+        "canonical": "oklch(63.6% 0.168 254)",
+        "tonalRamp": [
+          "#000927",
+          "#00244e",
+          "#01417e",
+          "#0f61b1",
+          "#2a83e2",
+          "#60a8fd",
+          "#a5cdfd",
+          "#e4f0ff"
+        ]
+      },
+      "series-1": {
+        "role": "data",
+        "displayName": "Series 1: Blue",
+        "canonical": "oklch(59.2% 0.171 255)",
+        "tonalRamp": [
+          "#000829",
+          "#00244f",
+          "#004083",
+          "#1360b3",
+          "#2c82e5",
+          "#61a7ff",
+          "#a5ccfe",
+          "#e4f0ff"
+        ]
+      },
+      "series-1-dark": {
+        "role": "data",
+        "displayName": "Series 1: Blue (dark)",
+        "canonical": "oklch(63.6% 0.168 254)",
+        "tonalRamp": [
+          "#000927",
+          "#00244e",
+          "#01417e",
+          "#0f61b1",
+          "#2a83e2",
+          "#60a8fd",
+          "#a5cdfd",
+          "#e4f0ff"
+        ]
+      },
+      "series-2": {
+        "role": "data",
+        "displayName": "Series 2: Orange",
+        "canonical": "oklch(69.8% 0.177 44)",
+        "tonalRamp": [
+          "#1f0000",
+          "#431400",
+          "#6e2a03",
+          "#9f4005",
+          "#d35500",
+          "#f2824e",
+          "#feb697",
+          "#ffe9e0"
+        ]
+      },
+      "series-2-dark": {
+        "role": "data",
+        "displayName": "Series 2: Orange (dark)",
+        "canonical": "oklch(66.1% 0.177 44)",
+        "tonalRamp": [
+          "#200000",
+          "#441300",
+          "#702800",
+          "#9f4009",
+          "#d45507",
+          "#f28250",
+          "#feb697",
+          "#ffe9e1"
+        ]
+      },
+      "series-3": {
+        "role": "data",
+        "displayName": "Series 3: Green",
+        "canonical": "oklch(69.7% 0.135 172)",
+        "tonalRamp": [
+          "#001009",
+          "#002d22",
+          "#004e3d",
+          "#00725b",
+          "#10987a",
+          "#46bc9d",
+          "#82dec2",
+          "#bdffe9"
+        ]
+      },
+      "series-3-dark": {
+        "role": "data",
+        "displayName": "Series 3: Green (dark)",
+        "canonical": "oklch(65.2% 0.126 173)",
+        "tonalRamp": [
+          "#00100a",
+          "#002d22",
+          "#024e3e",
+          "#03725c",
+          "#16987b",
+          "#50bb9e",
+          "#88ddc3",
+          "#beffea"
+        ]
+      },
+      "series-4": {
+        "role": "data",
+        "displayName": "Series 4: Amber",
+        "canonical": "oklch(77.9% 0.164 76)",
+        "tonalRamp": [
+          "#160700",
+          "#352000",
+          "#5a3b00",
+          "#815809",
+          "#ad7608",
+          "#d79726",
+          "#f6be6c",
+          "#ffebd1"
+        ]
+      },
+      "series-4-dark": {
+        "role": "data",
+        "displayName": "Series 4: Amber (dark)",
+        "canonical": "oklch(69.8% 0.146 75)",
+        "tonalRamp": [
+          "#160700",
+          "#352000",
+          "#5a3b00",
+          "#835700",
+          "#ad760f",
+          "#d3983f",
+          "#f2bf78",
+          "#ffebd1"
+        ]
+      },
+      "series-5": {
+        "role": "data",
+        "displayName": "Series 5: Pink",
+        "canonical": "oklch(73.2% 0.144 356)",
+        "tonalRamp": [
+          "#1e000c",
+          "#430c27",
+          "#6b2444",
+          "#963d64",
+          "#c25986",
+          "#e283a8",
+          "#feaecc",
+          "#ffe7ef"
+        ]
+      },
+      "series-5-dark": {
+        "role": "data",
+        "displayName": "Series 5: Pink (dark)",
+        "canonical": "oklch(64.1% 0.192 358)",
+        "tonalRamp": [
+          "#20000b",
+          "#4a0024",
+          "#770e41",
+          "#a62860",
+          "#d54281",
+          "#f474a4",
+          "#feafc8",
+          "#ffe7ee"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(11, 11, 11, 0.1)"
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "rgba(255, 255, 255, 0.1)"
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "rgba(11, 11, 11, 0.05)"
+      },
+      "wash-dark": {
+        "role": "neutral",
+        "displayName": "Wash (dark)",
+        "canonical": "rgba(255, 255, 255, 0.06)"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title, one per page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles; prose headings are 17px, store names in week details 15px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dashboard default: labels, picker, messages, email subjects (500)."
+      },
+      "body-prose": {
+        "displayName": "Body Prose",
+        "purpose": "About and Privacy at a 680px measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Notes, chips, toggle, legend, tooltip, deals, table, footer."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Axis ticks, email metadata, tags, counts."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Tabular figures for the table and tooltip values."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 8px 24px rgba(0, 0, 0, 0.12)",
+        "purpose": "The company picker's dropdown list."
+      },
+      {
+        "name": "hover-card",
+        "value": "0 4px 16px rgba(0, 0, 0, 0.12)",
+        "purpose": "The chart tooltip."
+      },
+      {
+        "name": "pressed-key",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.12)",
+        "purpose": "The selected option in the segmented toggle."
+      }
+    ],
+    "motion": [
+      {
+        "name": "stale-fade",
+        "value": "opacity 120ms",
+        "purpose": "The chart dims to 50% while new data loads."
+      },
+      {
+        "name": "chevron-turn",
+        "value": "transform 120ms ease-out",
+        "purpose": "A best-week row's chevron turns 90° when it opens. Off under reduced motion."
+      },
+      {
+        "name": "bars-rise",
+        "value": "transform 500ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A newly drawn bar slides up from behind the baseline with its value on top. Off under reduced motion."
+      },
+      {
+        "name": "offers-appear",
+        "value": "opacity 400ms ease-out, 50ms apart",
+        "purpose": "The tiles of Biggest offers this week fade in when they load, the biggest first."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rows-wrap",
+        "value": "640px",
+        "purpose": "At or below it, one-line rows hide their bar and wrap the text to a second line."
+      },
+      {
+        "name": "figures-stack",
+        "value": "520px",
+        "purpose": "At or below it, the store page's three figures become one column and the ladder's typical tag drops under its bar."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Company Picker",
+      "kind": "input",
+      "refersTo": "picker-field",
+      "description": "Combobox with removable store chips; the dashboard's main control.",
+      "html": "<div class=\"ds-picker\"><span class=\"ds-chip\">Gap<button class=\"ds-chip-x\" aria-label=\"Remove Gap\">×</button></span><span class=\"ds-chip\">Macy's<button class=\"ds-chip-x\" aria-label=\"Remove Macy's\">×</button></span><input class=\"ds-picker-input\" placeholder=\"Add a company…\"></div>",
+      "css": ".ds-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 40px; padding: 4px 8px; background: var(--surface-1, #fff); border: 1px solid var(--border, rgba(11,11,11,.1)); border-radius: 8px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text-primary, #191919); } .ds-picker:focus-within { outline: 2px solid var(--accent, #257de0); outline-offset: -1px; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 4px 0 10px; font-size: 13px; background: var(--hover, rgba(11,11,11,.05)); border-radius: 999px; } .ds-chip-x { display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-secondary, #666); font-size: 16px; line-height: 1; cursor: pointer; } .ds-chip-x:hover, .ds-chip-x:focus-visible { background: var(--hover, rgba(11,11,11,.05)); color: var(--text-primary, #191919); } .ds-picker-input { flex: 1 1 180px; min-width: 140px; height: 30px; padding: 0 4px; border: 0; outline: none; background: transparent; font: inherit; font-size: 14px; color: inherit; } .ds-picker-input::placeholder { color: var(--text-secondary, #666); }"
+    },
+    {
+      "name": "Segmented Toggle",
+      "kind": "custom",
+      "refersTo": "segmented",
+      "description": "Chart / Table view switch.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"View\"><button aria-pressed=\"true\">Chart</button><button aria-pressed=\"false\">Table</button></div>",
+      "css": ".ds-seg { display: inline-flex; padding: 2px; background: var(--hover, rgba(11,11,11,.05)); border-radius: 8px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; } .ds-seg button { padding: 4px 12px; font: inherit; font-size: 13px; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary, #666); cursor: pointer; } .ds-seg button:hover { color: var(--text-primary, #191919); } .ds-seg button:focus-visible { outline: 2px solid var(--accent, #257de0); outline-offset: -1px; } .ds-seg button[aria-pressed=\"true\"] { background: var(--surface-1, #fff); color: var(--text-primary, #191919); box-shadow: 0 1px 2px rgba(0,0,0,.12); }"
+    },
+    {
+      "name": "Offer Toggle",
+      "kind": "button",
+      "refersTo": "offer-toggle",
+      "description": "A tile in Biggest offers this week: the number and bar add the store to the chart or take it off; the name opens its page.",
+      "html": "<div class=\"ds-offer\"><a class=\"ds-offer-store\" href=\"#\"><svg width=\"16\" height=\"2\" aria-hidden=\"true\"><rect width=\"16\" height=\"2\" rx=\"1\" fill=\"#257de0\"/></svg>Gap</a><button type=\"button\" class=\"ds-offer-toggle\" aria-label=\"Chart Gap, up to 60% off\" aria-pressed=\"true\"><span class=\"ds-offer-value\"><span class=\"ds-offer-upto\">up to </span>60%</span><span class=\"ds-offer-track\" aria-hidden=\"true\"><span class=\"ds-offer-bar\" style=\"width: 60%\"></span></span></button></div>",
+      "css": ".ds-offer { display: flex; flex-direction: column; gap: 4px; width: 160px; padding: 0 8px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text-primary, #191919); } .ds-offer-store { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary, #666); text-decoration: none; } .ds-offer-store:hover { color: var(--text-primary, #191919); text-decoration: underline; text-underline-offset: 2px; } .ds-offer-store:focus-visible { outline: 2px solid var(--accent, #257de0); outline-offset: 2px; border-radius: 4px; } .ds-offer-toggle { box-sizing: border-box; display: block; width: calc(100% + 16px); margin: 0 -8px; padding: 4px 8px 8px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 8px; cursor: pointer; } .ds-offer-toggle[aria-pressed=\"true\"] { background: var(--hover, rgba(11,11,11,.05)); box-shadow: inset 0 0 0 1px var(--border, rgba(11,11,11,.1)); } @media (hover: hover) { .ds-offer-toggle:hover:not([aria-disabled=\"true\"]) { background: var(--hover, rgba(11,11,11,.05)); } } .ds-offer-toggle[aria-disabled=\"true\"] { color: var(--text-secondary, #666); cursor: not-allowed; } .ds-offer-toggle:focus-visible { outline: 2px solid var(--accent, #257de0); outline-offset: 2px; } .ds-offer-value { display: block; font-size: 24px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; } .ds-offer-upto { font-size: 13px; font-weight: 400; color: var(--text-secondary, #666); } .ds-offer-track { display: block; position: relative; height: 6px; margin: 4px 0 2px; background: var(--hover, rgba(11,11,11,.05)); border-radius: 999px; } .ds-offer-bar { position: absolute; top: 0; bottom: 0; left: 0; background: var(--text-secondary, #666); border-radius: 999px; }"
+    },
+    {
+      "name": "Tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Scope and category tags on a deal; dashed means guessed from the store.",
+      "html": "<span class=\"ds-tag\">Sitewide</span> <span class=\"ds-tag\">Apparel</span> <span class=\"ds-tag ds-tag-guess\" title=\"Guessed from what the store usually sells\">Home</span>",
+      "css": ".ds-tag { display: inline-block; padding: 1px 8px; font-size: 12px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text-secondary, #666); border: 1px solid var(--border, rgba(11,11,11,.1)); border-radius: 999px; } .ds-tag-guess { border-style: dashed; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The chart card: flat, hairline border, 12px corners.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">Best percentage discount per week</h2><p class=\"ds-card-note\">Highest % off in any email that week. Gaps mean no percentage discount.</p></section>",
+      "css": ".ds-card { padding: 20px 20px 12px; background: var(--surface-1, #fff); border: 1px solid var(--border, rgba(11,11,11,.1)); border-radius: 12px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text-primary, #191919); } .ds-card-title { margin: 0 0 4px; font-size: 16px; font-weight: 600; } .ds-card-note { margin: 0; color: var(--text-secondary, #666); font-size: 13px; }"
+    },
+    {
+      "name": "Email Entry",
+      "kind": "custom",
+      "refersTo": "email-entry",
+      "description": "One email in week details, with its deal and highlighted excerpt.",
+      "html": "<article class=\"ds-email\"><div class=\"ds-email-meta\"><span>Tue, Nov 25 · 9:14 AM</span><a href=\"#\">Show more</a></div><p class=\"ds-email-subject\">The holiday sale starts now</p><div class=\"ds-deal\"><span class=\"ds-tag\">Apparel</span></div><p class=\"ds-excerpt\">Take <mark>50-75% off</mark> designer suits, blazers &amp; pants.</p></article>",
+      "css": ".ds-email { padding: 12px 14px; border: 1px solid var(--border, rgba(11,11,11,.1)); border-radius: 8px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text-primary, #191919); } .ds-email-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--text-secondary, #666); font-size: 12px; } .ds-email-meta a { color: var(--accent, #257de0); text-decoration: none; } .ds-email-meta a:hover, .ds-email-meta a:focus-visible { text-decoration: underline; } .ds-email-subject { margin: 4px 0 8px; font-size: 14px; font-weight: 500; } .ds-deal { display: flex; gap: 8px; font-size: 13px; } .ds-tag { padding: 1px 8px; font-size: 12px; color: var(--text-secondary, #666); border: 1px solid var(--border, rgba(11,11,11,.1)); border-radius: 999px; } .ds-excerpt { margin: 2px 0 0; color: var(--text-secondary, #666); font-size: 13px; line-height: 1.5; } .ds-excerpt mark { background: var(--hover, rgba(11,11,11,.05)); color: var(--text-primary, #191919); font-weight: 600; border-radius: 3px; padding: 0 2px; }"
+    },
+    {
+      "name": "Chart Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Hover card for a week: each store's value in tabular figures.",
+      "html": "<div class=\"ds-tip\"><div class=\"ds-tip-title\">Week of Nov 24</div><div class=\"ds-tip-row\"><svg width=\"10\" height=\"10\" aria-hidden=\"true\"><circle cx=\"5\" cy=\"5\" r=\"4\" fill=\"#257de0\"/></svg><strong>60%</strong> Gap</div><div class=\"ds-tip-row\"><svg width=\"10\" height=\"10\" aria-hidden=\"true\"><circle cx=\"5\" cy=\"5\" r=\"4\" fill=\"#f47230\"/></svg><strong>40%</strong> Macy's</div><div class=\"ds-tip-hint\">Click to see the emails</div></div>",
+      "css": ".ds-tip { min-width: 180px; padding: 8px 10px; font-size: 13px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--surface-1, #fff); color: var(--text-primary, #191919); border: 1px solid var(--border, rgba(11,11,11,.1)); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.12); } .ds-tip-title { margin-bottom: 6px; color: var(--text-secondary, #666); font-size: 12px; } .ds-tip-row { display: flex; align-items: center; gap: 6px; line-height: 1.6; } .ds-tip-row strong { min-width: 34px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-tip-hint { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--gridline, #e7e7e7); color: var(--text-secondary, #666); font-size: 12px; }"
+    },
+    {
+      "name": "Footer Navigation",
+      "kind": "nav",
+      "description": "Past Discounts' footer: the disclaimer and its four links.",
+      "html": "<footer class=\"ds-footer\"><p>Deals as advertised by email. Check the store’s site for current terms.</p><nav class=\"ds-footer-links\" aria-label=\"About Past Discounts\"><a href=\"#\">Compare</a><a href=\"#\">Stores</a><a href=\"#\">About</a><a href=\"#\">Privacy</a></nav></footer>",
+      "css": ".ds-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 16px 0; border-top: 1px solid var(--border, rgba(11,11,11,.1)); color: var(--text-secondary, #666); font-size: 13px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; } .ds-footer p { margin: 0; } .ds-footer-links { display: flex; gap: 16px; } .ds-footer-links a { color: inherit; } .ds-footer-links a:hover, .ds-footer-links a:focus-visible { color: var(--text-primary, #191919); }"
+    },
+    {
+      "name": "Byline",
+      "kind": "nav",
+      "description": "The slim line back to the portfolio at the top of every page, over a full-width hairline.",
+      "html": "<p class=\"ds-byline\">A project by Carl Castillo · <a class=\"ds-byline-link\" href=\"#\">Portfolio <span aria-hidden=\"true\">↗</span></a></p>",
+      "css": ".ds-byline { margin: 0; padding: 10px 24px; font-size: 13px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text-secondary, #666); border-bottom: 1px solid var(--border, rgba(11,11,11,.1)); } .ds-byline-link { color: var(--text-primary, #191919); text-decoration: none; } .ds-byline-link:hover { text-decoration: underline; text-underline-offset: 3px; } .ds-byline-link:focus-visible { outline: 2px solid var(--accent, #257de0); outline-offset: 2px; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Price Ledger",
+    "overview": "A quiet, exact record of what stores offered. The page is gray paper and thin rules, and the only real color on it is the data: one line per store, each in its own hue. Everything else (picker, tags, footer) is drawn in neutrals so it reads as the ledger's margins, not its entries. Restraint here isn't timidity: a shopper deciding \"buy now or wait?\" needs to compare lines, and anything that competes with the lines costs them that.\n\nThe system is calm and neutral. It uses the device's own system font, a 4/8px spacing rhythm, softly rounded containers and hairline borders. Depth is almost absent: surfaces sit flat on the page, and only things that float above content (the company list, the chart tooltip) cast a shadow. Light and dark mode follow the visitor's system setting, with a matching set of every color.\n\nControls are quiet and familiar: a combobox with removable chips, a two-option segmented toggle. They use patterns visitors already know, with thin borders and soft fills, so nothing needs learning and nothing pulls the eye from the chart.",
+    "keyCharacteristics": [
+      "Neutral gray canvas; color belongs to the data",
+      "System font, small sizes (12–16px for nearly everything, 24px page title)",
+      "Hairline borders and tonal fills instead of shadows",
+      "Pill shapes for chips and tags, 8–12px corners for fields and cards",
+      "Tabular figures wherever numbers line up",
+      "Full light and dark sets, chosen by the system"
+    ],
+    "rules": [
+      {
+        "name": "The Ink-Only Chrome Rule",
+        "body": "Interface chrome is drawn in neutrals. Ledger Blue is the only accent, and it marks interaction (focus, links, checked state), never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sticky Slot Rule",
+        "body": "A store keeps its series color while it's selected. A newly added store takes the first free slot, so removing one never recolors the others.",
+        "section": "colors"
+      },
+      {
+        "name": "The Matched Pair Rule",
+        "body": "Every color token has a dark counterpart, and new colors are added as a pair.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Numbers that line up use tabular figures (`font-variant-numeric: tabular-nums`): the table and the tooltip's values.",
+        "section": "typography"
+      },
+      {
+        "name": "The Small Type Rule",
+        "body": "Hierarchy comes from weight (600 vs 400) and color (Ink vs Pencil Gray), not from size jumps. Apart from the page title, sizes stay between 12 and 17px. Two exceptions, both numbers that are the answer on their surface: the values in **Biggest offers this week** and the store page's three figures are 24px/600 tabular (decided 2026-12-06).",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Anything that's part of the page is flat. A shadow means \"this is floating over the page\", and nothing else gets one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep chrome neutral and let the five series colors be the only saturated color on the dashboard.",
+      "Do give every new color a dark-mode counterpart.",
+      "Do use hairline borders and Wash fills for structure and state. Add a shadow only to something that floats.",
+      "Do use tabular figures for any column or list of numbers.",
+      "Do keep the table view equal to the chart. It's the accessible alternative, because four of the five light-mode line colors are under 3:1 against white (orange 2.9, green 2.5, amber 2.1, pink 2.5).",
+      "Do use a dashed border, not color, to mark something as a guess."
+    ],
+    "donts": [
+      "Don't add new accent colors or color-code UI elements. A second hue in the chrome competes with the data.",
+      "Don't recolor a store's line when the selection changes.",
+      "Don't connect a line across weeks with no data. A gap is information.",
+      "Don't set body text below 12px or headings above 24px.",
+      "Don't use Ledger Blue or Alert Red for small text on light backgrounds until the contrast gaps below are fixed."
+    ]
+  }
+}

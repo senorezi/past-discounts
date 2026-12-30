@@ -1,0 +1,26 @@
+# The daily run: fetch new emails from Gmail, then rebuild the public database (`tracker daily`).
+# Started by discount-ingest.timer; by hand: `sudo systemctl start discount-ingest`.
+# Output goes to the journal: `journalctl -u discount-ingest`.
+[Unit]
+Description=Past Discounts: fetch new emails and rebuild the public database
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=tracker
+Group=tracker
+EnvironmentFile=/etc/discount-tracker/tracker.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/srv/discount-tracker/ingest/.venv/bin/tracker daily
+TimeoutStartSec=30min
+
+# Tells healthchecks.io whether the run succeeded (if HEALTHCHECK_INGEST_URL is set).
+ExecStopPost=/srv/discount-tracker/scripts/healthcheck-ping.sh HEALTHCHECK_INGEST_URL
+
+ProtectSystem=strict
+# A refreshed Gmail login is saved back to token.json. The data goes to Postgres.
+ReadWritePaths=/etc/discount-tracker/gmail
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true

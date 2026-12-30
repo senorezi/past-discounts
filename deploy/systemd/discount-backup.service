@@ -1,0 +1,22 @@
+# Nightly backup of the private database: scripts/backup-db.sh.
+# Backups: /var/lib/discount-tracker/backups (tracker only), newest 7 kept.
+[Unit]
+Description=Past Discounts: back up the private database
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=tracker
+Group=tracker
+EnvironmentFile=/etc/discount-tracker/tracker.env
+ExecStart=/srv/discount-tracker/scripts/backup-db.sh
+Nice=10
+
+# Tells healthchecks.io whether the run succeeded (if HEALTHCHECK_BACKUP_URL is set).
+ExecStopPost=/srv/discount-tracker/scripts/healthcheck-ping.sh HEALTHCHECK_BACKUP_URL
+
+ProtectSystem=strict
+ReadWritePaths=/var/lib/discount-tracker/backups
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true

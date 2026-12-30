@@ -1,0 +1,11 @@
+# Daily at 6:00 AM Eastern (follows daylight saving). Persistent: a run missed
+# while the server was off happens as soon as it's back.
+[Unit]
+Description=Past Discounts: daily email fetch
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target

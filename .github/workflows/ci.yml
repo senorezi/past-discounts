@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch: # the "Run workflow" button, once this file is on main
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: tracker
+          POSTGRES_PASSWORD: tracker
+          POSTGRES_DB: discounts
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tracker -d discounts"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TRACKER_TEST_DATABASE_URL: postgresql://tracker:tracker@localhost:5432/discounts
+    steps:
+      - name: Copy the repo onto the machine
+        uses: actions/checkout@v5
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install the scraper
+        run: python -m pip install -e "./ingest[dev]"
+      - name: Run the tests
+        run: python -m pytest -q
+        working-directory: ingest

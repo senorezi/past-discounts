@@ -1,0 +1,651 @@
+/* The discount history: a year by month, a month by week, a week's emails. */
+
+.history {
+  /* Every bar but the best is quiet; the best keeps the store's color */
+  --bar-quiet: color-mix(in srgb, var(--text-secondary) 45%, var(--surface-1));
+  min-width: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .history {
+    --bar-quiet: color-mix(in srgb, var(--text-secondary) 58%, var(--surface-1));
+  }
+}
+
+/* Holds the chart's room, so the page below doesn't jump when it arrives */
+.loading {
+  min-height: 560px;
+}
+
+/* A chart's heading, what to do with it, and the arrows that change it */
+.head {
+  display: grid;
+  grid-template: "title stepper" auto "hint hint" auto / minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  margin-bottom: 16px;
+}
+
+.title {
+  grid-area: title;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.hint {
+  grid-area: hint;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.stepper {
+  grid-area: stepper;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.stepper > span {
+  min-width: 3.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.stepper button[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* 4px above and below make it 24px or more to tap, without moving anything */
+.textButton {
+  margin-block: -4px;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.stepper button:focus-visible,
+.textButton:focus-visible,
+.rowLink:focus-visible,
+.pillButton:focus-visible,
+.source summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The bars. --plot is a whole row: 0–100% plus the line of text above the tallest bar. */
+.chart {
+  --plot: 208px;
+  --value-line: 20px;
+}
+
+/* What the columns' buttons cover: everything but the first store's name */
+.columns {
+  position: relative;
+}
+
+.chart[data-rows="2"] {
+  --plot: 130px;
+}
+
+.chart[data-rows="3"] {
+  --plot: 92px;
+}
+
+.store + .store {
+  margin-top: 16px;
+}
+
+.storeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Clear of the shaded column under it */
+.chart > .storeHead {
+  margin-bottom: 12px;
+}
+
+/* Above the columns' buttons, so the store's link can be clicked */
+.columns .storeHead a {
+  position: relative;
+  z-index: 1;
+}
+
+.note {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.plot,
+.labels,
+.hits {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+
+.plot {
+  height: var(--plot);
+  border-bottom: 1px solid var(--gridline);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+  /* A bar rises from behind the baseline, not over the labels under it */
+  overflow-y: clip;
+  --bar-height: calc((var(--plot) - var(--value-line)) * var(--value));
+}
+
+.value {
+  height: var(--value-line);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.cell[data-best] .value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bar,
+.keyBar {
+  --fill: var(--bar-quiet);
+  --body: 45%;
+  background: var(--fill);
+}
+
+.bar:not([data-upto]),
+.keyBar:not([data-upto]) {
+  border-radius: 3px 3px 0 0;
+}
+
+.bar {
+  width: min(56%, 32px);
+  height: var(--bar-height);
+}
+
+.cell[data-best] .bar {
+  --fill: var(--series);
+  --body: 60%;
+}
+
+/* "Up to": a solid line at the most you could get, over a lighter body */
+.bar[data-upto],
+.keyBar[data-upto] {
+  background: color-mix(in srgb, var(--fill) var(--body), transparent);
+  border-top: 3px solid var(--fill);
+}
+
+/* A new bar slides up at full size, with its number on top: stretching it would squash the "up to" line
+   and the corners. All take the same time, so the taller ones move faster. */
+@keyframes rise {
+  from {
+    transform: translateY(var(--bar-height));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell .value,
+  .cell .bar {
+    animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Offers that month, none with a percentage: a tick on the baseline */
+.none {
+  width: 10px;
+  height: 2px;
+  margin-bottom: 6px;
+  background: var(--text-secondary);
+}
+
+/* Nothing on record: the column is hatched, as a map marks what wasn't surveyed */
+.cell[data-state="no-record"] {
+  background: repeating-linear-gradient(-45deg, var(--gridline) 0 1px, transparent 1px 8px);
+}
+
+.labels {
+  padding-top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.labels [data-future] {
+  opacity: 0.5;
+}
+
+.labels [data-selected] {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.labelPart {
+  white-space: nowrap;
+}
+
+/* One button per column, over every store's bars and the label */
+.hits {
+  position: absolute;
+  inset: 0 0 -4px;
+}
+
+.hits button {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hits button:disabled {
+  cursor: default;
+}
+
+.hits button[aria-pressed="true"] {
+  background: var(--hover);
+}
+
+.hits button:active:not(:disabled) {
+  background: var(--hover);
+}
+
+/* Hover only where there's a pointer: on a phone a tapped column would keep the fill */
+@media (hover: hover) {
+  .hits button:hover:not(:disabled) {
+    background: var(--hover);
+  }
+
+  .stepper button:hover:not([aria-disabled="true"]) {
+    background: var(--hover);
+  }
+}
+
+.hits button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* What the marks mean, and the table */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 16px 0 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.foot .textButton {
+  margin-left: auto;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key .none {
+  margin: 0;
+}
+
+.keyBar {
+  width: 10px;
+  height: 12px;
+}
+
+.keyRecord {
+  width: 14px;
+  height: 12px;
+  background: repeating-linear-gradient(-45deg, var(--text-secondary) 0 1px, transparent 1px 4px);
+}
+
+.rowLink {
+  padding: 3px 0;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.rowLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* The chosen month's weeks, then the chosen week's emails, in the same card */
+.weeks,
+.week {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gridline);
+}
+
+.weekHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.weekTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  /* scrolling to a week shows its title with the first email, and leaves the bars in view */
+  scroll-margin-bottom: 200px;
+}
+
+.noWeek {
+  display: none;
+}
+
+/* Wide windows: the emails go beside the charts, which would only get emptier if they stretched */
+@media (min-width: 1200px) {
+  .history {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 24px;
+  }
+
+  .history > .week,
+  .history > .noWeek {
+    margin-top: 0;
+    padding: 5px 0 0 24px; /* level with the chart's heading */
+    border-top: 0;
+    border-left: 1px solid var(--gridline);
+  }
+
+  .noWeek {
+    display: block;
+    margin-bottom: 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--text-secondary);
+  }
+
+  /* Loading and errors take the whole card */
+  .history > p:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.storeEmails + .storeEmails {
+  margin-top: 24px;
+}
+
+.storeEmails .storeHead {
+  margin: 16px 0 0;
+}
+
+.emails,
+.pills,
+.source ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.email {
+  padding: 16px 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.email + .email {
+  border-top: 1px solid var(--gridline);
+}
+
+.email > * {
+  max-width: 75ch;
+}
+
+.email p {
+  margin: 0;
+}
+
+/* "80% off Artificial trees", and what it takes to get it */
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 4px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.offerName {
+  font-weight: 500;
+}
+
+.guess,
+.exact {
+  margin-left: 2px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.email .subject {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.received,
+.sentence {
+  color: var(--text-secondary);
+}
+
+.email p.sentence {
+  margin-top: 8px;
+}
+
+.sentence {
+  overflow-wrap: anywhere;
+}
+
+.sentence mark {
+  font-weight: 600;
+  color: var(--text-primary);
+  background: none;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.email .pills {
+  margin-top: 10px;
+}
+
+/* A long name wraps inside its pill, so the corners aren't fully round there */
+.pill,
+.pillButton {
+  max-width: 100%;
+  padding: 3px 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.pill b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.offer .pill {
+  padding-block: 0;
+}
+
+.pillButton {
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border-color: transparent;
+  cursor: pointer;
+}
+
+.source {
+  margin-top: 8px;
+}
+
+.source summary {
+  width: fit-content;
+  padding-block: 2px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.source li {
+  margin-top: 8px;
+}
+
+.email > button {
+  margin-top: 8px;
+}
+
+.storeEmails > .textButton {
+  margin-block: 0;
+}
+
+.noEmails,
+.inlineError {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.inlineError {
+  color: var(--critical);
+}
+
+@media (max-width: 640px) {
+  /* 12 columns stay at least 24px wide on a 360px phone */
+  .history {
+    padding-inline: 8px;
+  }
+
+  .head,
+  .foot,
+  .week,
+  .storeHead {
+    margin-inline: 12px;
+  }
+
+  .week .storeHead {
+    margin-inline: 0;
+  }
+
+  .chart {
+    --plot: 180px;
+  }
+
+  .head {
+    column-gap: 8px;
+  }
+
+  /* The year's heading is long, a sentence on a store's page: it gets the whole width, and the stepper goes beside the hint */
+  .head[data-long] {
+    grid-template: "title title" auto "hint stepper" auto / minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+
+  .stepper {
+    margin-right: -10px;
+  }
+
+  .stepper button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .chart[data-unit="month"] .wide,
+  .chart[data-unit="month"] .percent {
+    display: none;
+  }
+
+  .chart[data-unit="week"] .labelPart {
+    display: block;
+  }
+
+  .bar {
+    width: min(64%, 32px);
+  }
+}
+
+/* Windows high contrast drops backgrounds; the bars are the data, so they keep a system color */
+@media (forced-colors: active) {
+  .bar,
+  .keyBar,
+  .none {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .cell[data-best] .bar {
+    background: Highlight;
+  }
+
+  .bar[data-upto],
+  .keyBar[data-upto] {
+    background: none;
+    border: 1px solid CanvasText;
+    border-top-width: 3px;
+  }
+
+  .hits button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
