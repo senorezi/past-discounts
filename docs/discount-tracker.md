@@ -96,6 +96,8 @@ Coverage on 2026-12-27 on the PC's copy (emails to 2026-12-07), for the 8,045 em
 | `logs/discounts.log` | Output from the PC's scheduled runs, until 2026-12-04 |
 | `.gitignore` | Keeps credentials, token, databases, `publish.toml`, logs and venv out of git |
 | `web/` | Next.js dashboard that charts discounts from the database (see [Dashboard](#dashboard)) |
+| `web/Dockerfile`, `web/.dockerignore` | How the website becomes an image, and what's kept out of it (see [The website's image](#the-websites-image)) |
+| `.github/workflows/` | What GitHub Actions runs: `ci.yml` (tests and checks) and `cd.yml` (the website's image) |
 | `scripts/check-public.py` | Looks for private details before a push (see [Commands](#commands)) |
 
 ## Commands
@@ -170,7 +172,7 @@ The scraper's and the website's tests need PostgreSQL 17 or later. Without it th
 
 Each test run creates its own databases, named `tracker_test_…`, and drops them at the end. The website's tests read the same `ingest/.env`.
 
-GitHub Actions also runs both sides' tests on every push, and the website's type check, lint and build. Each side gets its own temporary machine with an empty Postgres 18. A third job checks the server's shell scripts with ShellCheck: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It only tests; it doesn't deploy.
+GitHub Actions also runs both sides' tests on every push, and the website's type check, lint and build. Each side gets its own temporary machine with an empty Postgres 18. A third job checks the server's shell scripts with ShellCheck: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It only tests; it doesn't deploy. A second workflow builds the website's image: see [The website's image](#the-websites-image).
 
 To use the server's data on the PC, once:
 
@@ -571,6 +573,21 @@ In its log, "Failed with result" means a real crash; systemd starts the site aga
 The server fetches new emails every morning and updates the site (see [Scheduled task](#scheduled-task)); it holds the main copy of the data.
 
 If SSH stops working, Hostinger → VPS → **Browser terminal** works without it.
+
+### The website's image
+
+[`.github/workflows/cd.yml`](../.github/workflows/cd.yml) packs the website into a container image. **Nothing runs the image yet**: the server is still updated with `deploy.sh`, and GitHub has no login to it. Added 2026-12-30.
+
+| When | What happens |
+|---|---|
+| A pull request | Builds the image, starts it against an empty Postgres 18, and checks it. Uploads nothing |
+| A push to `main` | The same, then uploads the image it checked to `ghcr.io/senorezi/past-discounts-web`, named by the full commit id. There's no `latest` |
+
+- **The checks:** `/api/companies`, `/api/stores` and `/api/standouts` must answer, as in `deploy.sh`. The home page, one of its scripts and a logo must load too. The tables come from `migrations/public/`, and the site connects as `web` with only the rights in `scripts/web-grants.sql`. The tables hold no stores, so this shows that the image starts and can read every table, not that the numbers are right; the tests do that.
+- **The image** is built by [`web/Dockerfile`](../web/Dockerfile) on Node 22. It holds only what the running site needs, runs as the account `node` instead of root, and listens on port 3000.
+- **Settings aren't in it.** `PUBLIC_DATABASE_URL` is given when it starts. `web/.dockerignore` keeps `.env.local` out when the image is built on the PC.
+- **`BUILD_STANDALONE`** is set only in the Dockerfile. It makes `next.config.ts` ask Next.js for a self-contained copy of the site (`output: "standalone"`). The server's build doesn't set it, because `next start` doesn't support that output.
+- **The upload** uses the token GitHub makes for each run, so there's no password to store.
 
 ## Google Cloud setup
 

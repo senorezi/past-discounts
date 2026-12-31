@@ -1,0 +1,17 @@
+# What `docker build` must not see. The image is public, so settings come first.
+**/.env*
+**/*.pem
+
+# Made again inside the image
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Not needed to build the site
+tests
+scripts
+coverage
+*.md
+Dockerfile
+.dockerignore
