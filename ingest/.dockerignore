@@ -1,0 +1,10 @@
+# What `docker build` may see: nothing, except the two lines with "!". The image is public,
+# and this folder holds .env with the database passwords.
+*
+!pyproject.toml
+!src
+
+# Not from inside src either
+**/.env*
+**/__pycache__
+**/*.egg-info
