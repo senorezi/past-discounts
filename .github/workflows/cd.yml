@@ -1,0 +1,85 @@
+name: CD
+
+on:
+  pull_request: # build the image and try it
+  push:
+    branches: [main] # the same, then upload it
+
+permissions:
+  contents: read
+  packages: write # lets this run's own GITHUB_TOKEN upload to ghcr.io
+
+env:
+  IMAGE: ghcr.io/senorezi/past-discounts-web:${{ github.sha }} # named by its commit
+
+jobs:
+  web-image:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: tracker
+          POSTGRES_PASSWORD: tracker
+          POSTGRES_DB: discounts
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tracker -d discounts"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Copy the repo onto the machine
+        uses: actions/checkout@v5
+      - name: Build the image
+        run: docker build --tag "$IMAGE" web
+
+      # Like deploy.sh: the tables, then what the website's account may read. No stores in them.
+      - name: Create the public tables
+        env:
+          PGOPTIONS: --client-min-messages=warning
+          DATABASE_URL: postgresql://tracker:tracker@localhost:5432/discounts
+        run: |
+          for file in ingest/src/tracker/infrastructure/migrations/public/*.sql; do
+            psql "$DATABASE_URL" --quiet --set=ON_ERROR_STOP=1 --file="$file"
+          done
+          psql "$DATABASE_URL" --quiet --set=ON_ERROR_STOP=1 \
+            --command="CREATE ROLE web LOGIN PASSWORD 'web'" \
+            --command="INSERT INTO meta VALUES ('timezone', 'America/New_York')"
+          psql "$DATABASE_URL" --quiet --set=ON_ERROR_STOP=1 --file=scripts/web-grants.sql
+
+      # Inside the container, localhost is the container itself; host.docker.internal is this machine.
+      - name: Start the image
+        run: |
+          docker run --detach --name web --publish 3000:3000 \
+            --add-host host.docker.internal:host-gateway \
+            --env PUBLIC_DATABASE_URL=postgresql://web:web@host.docker.internal:5432/discounts \
+            "$IMAGE"
+      - name: Check that the API answers # the addresses deploy.sh checks
+        run: |
+          for path in companies stores standouts; do
+            echo "== /api/$path"
+            curl --fail --silent --show-error --retry 30 --retry-delay 1 --retry-all-errors \
+              --write-out '\n' "http://localhost:3000/api/$path"
+          done
+      - name: Check that the page, a script and a logo load # the Dockerfile copies these separately
+        run: |
+          page=$(curl --fail --silent --show-error http://localhost:3000/)
+          script=$(grep --only-matching --max-count=1 '/_next/static/[^"]*\.js' <<< "$page" | head -n 1)
+          test -n "$script"
+          for path in "$script" /logos/gap.com.webp; do
+            echo "== $path"
+            curl --fail --silent --show-error --output /dev/null "http://localhost:3000$path"
+          done
+      - name: Show the website's log
+        if: failure()
+        run: docker logs web
+
+      - name: Upload the image
+        if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # GitHub makes one for each run
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
