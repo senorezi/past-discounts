@@ -1,20 +1,19 @@
 name: CD
 
 on:
-  pull_request: # build the image and try it
+  pull_request: # build the images and try them
   push:
-    branches: [main] # the same, then upload it
+    branches: [main] # the same, then upload them
 
 permissions:
   contents: read
   packages: write # lets this run's own GITHUB_TOKEN upload to ghcr.io
 
-env:
-  IMAGE: ghcr.io/senorezi/past-discounts-web:${{ github.sha }} # named by its commit
-
 jobs:
   web-image:
     runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/senorezi/past-discounts-web:${{ github.sha }} # named by its commit
     services:
       postgres:
         image: postgres:18
@@ -80,6 +79,57 @@ jobs:
         if: github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # GitHub makes one for each run
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+
+  ingest-image:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/senorezi/past-discounts-ingest:${{ github.sha }}
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: tracker
+          POSTGRES_PASSWORD: tracker
+          POSTGRES_DB: discounts_private
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tracker -d discounts_private"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Copy the repo onto the machine
+        uses: actions/checkout@v5
+      - name: Build the image
+        run: docker build --tag "$IMAGE" ingest
+
+      # The scraper has no address to ask, so run two of its commands. Neither needs Gmail:
+      # migrate creates both databases' tables, publish reads the private one and writes the public one.
+      - name: Create the public database
+        run: psql postgresql://tracker:tracker@localhost:5432/discounts_private --command="CREATE DATABASE discounts_public"
+      - name: Check that the scraper can use both databases
+        run: |
+          for command in migrate publish; do
+            echo "== tracker $command"
+            docker run --rm \
+              --add-host host.docker.internal:host-gateway \
+              --env TRACKER_PRIVATE_DATABASE_URL=postgresql://tracker:tracker@host.docker.internal:5432/discounts_private \
+              --env TRACKER_PUBLIC_DATABASE_URL=postgresql://tracker:tracker@host.docker.internal:5432/discounts_public \
+              --volume "$PWD/ingest/publish.example.toml:/app/publish.toml:ro" \
+              "$IMAGE" "$command"
+          done
+          echo "== published at" # grep fails the step if publish wrote nothing
+          psql postgresql://tracker:tracker@localhost:5432/discounts_public --tuples-only --no-align \
+            --command="SELECT value FROM meta WHERE key = 'published_at'" | grep .
+
+      - name: Upload the image
+        if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE"
